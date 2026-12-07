@@ -1,0 +1,41 @@
+# Downloads the authors' official replication package from Zenodo
+# (https://doi.org/10.5281/zenodo.13141937), verifies its checksum, unzips it
+# unmodified into replication_package/original/ and commits it.
+# Runs once on GitHub's servers; does nothing if the package is already there.
+name: Fetch replication package
+
+on:
+  push:
+    paths: [".github/workflows/fetch_replication_package.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download, verify and unzip
+        run: |
+          set -euo pipefail
+          DEST=replication_package/original
+          if [ -n "$(find "$DEST" -mindepth 1 ! -name .gitkeep -print -quit)" ]; then
+            echo "Package already present - nothing to do."; exit 0
+          fi
+          curl -L --fail -o /tmp/_replication.zip \
+            "https://zenodo.org/records/13141937/files/_replication.zip?download=1"
+          echo "1b1c30ead8c8551b4af29a0c18f61b64  /tmp/_replication.zip" | md5sum -c -
+          unzip -q /tmp/_replication.zip -d "$DEST"
+          rm -f "$DEST/.gitkeep"
+          (cd "$DEST" && find . -type f | sort) > replication_package/FILE_LIST.txt
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add replication_package
+          git diff --cached --quiet || git commit -m "Add original replication package from Zenodo (doi:10.5281/zenodo.13141937, md5 verified)"
+          git push
