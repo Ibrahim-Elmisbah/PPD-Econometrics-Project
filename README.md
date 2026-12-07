@@ -1,122 +1,113 @@
-# PPD Econometrics Project — Credibility of Empirical Findings in Economic History
+# PPD Econometrics Project
 
-Team repository for the PPD Econometrics Project (academic year 2026–27),
 **Topic 2: How to assess the credibility of empirical findings in economic history?**
 
-Case study: Cantoni, D., Mohr, C. & Weigand, M. (2024). *The Rise of Fiscal Capacity:
-Administration and State Consolidation in the Holy Roman Empire.* Econometrica, 92(5), 1439–1472.
-<https://doi.org/10.3982/ECTA20612>
+We study the paper by Cantoni, Mohr & Weigand (2024), *The Rise of Fiscal Capacity*
+(Econometrica). This folder holds everything for our project: the paper, the authors' data
+and code, our notes, our R code, our report and our slides.
 
-> Our research question and methodology are **not decided yet**. This repository is
-> organised so that we can explore, discuss and record those decisions as we go.
+Our research question and methods are **not decided yet**.
 
 ---
 
-## Folder structure
+## What's in each folder
 
+| Folder | What goes there |
+|---|---|
+| `admin/` | Course documents, deadlines, meeting notes |
+| `replication_package/` | The authors' original data and code. **Never change anything here.** |
+| `brainstorming/` | Early ideas and questions |
+| `literature/` | Papers we read (PDFs) and our reading notes |
+| `methods/` | Notes on econometric methods we look into |
+| `code/` | Our R scripts (`replication/` to reproduce the paper, `analysis/` for our own work) |
+| `data/` | Data files created by our R scripts |
+| `output/` | Tables and figures created by our R scripts |
+| `writing/` | Project outline, working paper, final report |
+| `presentations/` | Slides for the sessions and the oral exam |
+
+**Start here:** read `admin/project_requirements.md`. It explains what the course expects and when.
+
+---
+
+## How to get started (first time only)
+
+### 1. Install the software
+- **R**: <https://cran.r-project.org/>
+- **RStudio**: <https://posit.co/download/rstudio-desktop/>
+- **GitHub Desktop**: <https://desktop.github.com/>. A simple app for syncing this folder, no commands needed.
+
+### 2. Get the project on your computer
+1. Open GitHub Desktop and sign in with your GitHub account.
+2. Click **File → Clone repository**, choose **PPD-Econometrics-Project**, and click **Clone**.
+
+You now have the project folder on your computer.
+
+### 3. Open it in RStudio
+Double-click the file **`PPD-Econometrics-Project.Rproj`** in the folder. RStudio opens with the
+project ready.
+
+The first time only, type this in the RStudio console and press Enter:
+
+```r
+source("setup.R")
 ```
-PPD-Econometrics-Project/
-├── README.md                    ← you are here
-├── PPD-Econometrics-Project.Rproj  ← open this in RStudio
-├── setup.R                      ← run once to set up the R environment
-├── .Rprofile                    ← activates renv automatically (once set up)
-├── .github/workflows/           one-off job that fetched the package from Zenodo
-│
-├── admin/                       course requirements, deadlines, advisor meetings
-│   ├── course_documents/        syllabus + topic list (original PDFs)
-│   ├── project_requirements.md  what the course asks of us (Topic 2 + deliverables)
-│   └── meeting_notes.md         team and advisor meeting log
-│
-├── replication_package/         ORIGINAL authors' package — READ-ONLY
-│   ├── README.md                source, DOI, checksum, licence
-│   └── original/                unmodified files from Zenodo
-│
-├── brainstorming/               early ideas, candidate questions, open issues
-├── literature/                  papers (PDFs), reading notes, bibliography
-│   ├── papers/
-│   ├── literature_notes.md
-│   └── references.bib
-├── methods/                     notes on econometric methods we investigate
-│
-├── data/
-│   ├── raw/                     any NEW external data we collect (as downloaded)
-│   └── derived/                 datasets produced by our code (reproducible)
-├── code/
-│   ├── replication/             our R code reproducing the paper's results
-│   └── analysis/                our R code for our own empirical work
-├── output/
-│   ├── figures/                 figures produced by code
-│   └── tables/                  tables produced by code
-│
-├── writing/                     outline, working paper, final report
-└── presentations/               slides for Session 2, Session 3, oral exam
-```
 
-## Where to work
+It installs the R packages we use. It can take a few minutes.
 
-| Stage of the project            | Folder                                   |
-|---------------------------------|------------------------------------------|
-| Initial brainstorming           | `brainstorming/`                         |
-| Literature review               | `literature/`                            |
-| Methodological research         | `methods/`                               |
-| Replication                     | `code/replication/` (reads from `replication_package/original/`) |
-| Empirical analysis              | `code/analysis/` → results in `output/`  |
-| Academic writing                | `writing/`                               |
-| Presentation preparation        | `presentations/`                         |
-| Deadlines, advisor feedback     | `admin/`                                 |
+---
 
-## Ground rules
+## Everyday routine
 
-1. **Never edit `replication_package/original/`.** It is the authors' package exactly as
-   published. To change or extend anything, write our own code in `code/` that *reads*
-   from it and *writes* to `data/derived/` or `output/`.
-2. **Everything in `data/derived/` and `output/` must be reproducible** from a script in `code/`.
-   Name scripts with a number prefix so the run order is obvious
-   (e.g. `01_load_data.R`, `02_main_tables.R`).
-3. **Use relative paths** via the `here` package — e.g. `here::here("replication_package", "original")` —
-   never `C:/Users/...` or `setwd()`.
-4. **Record decisions.** When the team settles a question (research question, method,
-   sample choice), note it with the date in the relevant `.md` file or in `admin/meeting_notes.md`.
-5. **Small, frequent commits** with clear messages. Pull before you start, push when you stop.
+GitHub Desktop is how we share our work. Think of it as "download the others' changes" and
+"upload mine".
 
-## Getting started
+1. **Before you start working:** in GitHub Desktop, click **Fetch origin**, then **Pull origin**.
+   This gets your teammates' latest changes.
+2. **Work normally:** edit files, write notes, run R code.
+3. **When you finish:** in GitHub Desktop,
+   - write a short summary at the bottom left (e.g. "Added notes on Conley et al."),
+   - click **Commit to main**,
+   - click **Push origin**.
 
-1. **Install** [R](https://cran.r-project.org/) (≥ 4.3), [RStudio](https://posit.co/download/rstudio-desktop/)
-   and [Git](https://git-scm.com/).
-2. **Clone** the repository:
-   ```bash
-   git clone https://github.com/<owner>/PPD-Econometrics-Project.git
-   ```
-3. **Open** `PPD-Econometrics-Project.Rproj` in RStudio (this sets the working directory).
-4. **Run the setup once** in the R console:
-   ```r
-   source("setup.R")
-   ```
-   This initialises [`renv`](https://rstudio.github.io/renv/) (a project-specific package
-   library) and installs the core packages. The first person to run it should commit the
-   generated `renv.lock`; everyone else then runs `renv::restore()` to get identical versions.
-5. **Read** `admin/project_requirements.md` and the replication package's own README
-   in `replication_package/original/`.
+That's it. If GitHub Desktop warns about a "conflict" (two people edited the same lines), don't
+panic. Ask the team before clicking anything.
 
-When you add a package: `install.packages("pkg")`, then `renv::snapshot()`, and commit `renv.lock`.
+---
 
-## Software note
+## A few simple rules
 
-The original replication package was written by the authors in **Stata and R**. Our own work
-is in **R only**. Running the authors' Stata code is not needed for our workflow, but their
-code remains the reference for how every variable and estimate was built.
+1. **Don't edit anything in `replication_package/`.** Copy what you need, or read it with R code.
+2. **Name R scripts with a number** so we know the order: `01_load_data.R`, `02_main_tables.R`, ...
+3. **Write down decisions** (with the date) in `admin/meeting_notes.md`.
+4. **Pull before you start, push when you stop.**
 
-## Key dates (from the syllabus)
+---
 
-| Date            | Milestone                                   |
-|-----------------|---------------------------------------------|
-| Fri 11 Dec 2026 | Project outline due (2–3 pages)             |
-| Week of 14 Dec  | Advisor meeting                             |
-| Fri 5 Feb 2027  | Working paper due                           |
-| Thu 11 Feb 2027 | Session 2 — methodology & first results     |
-| Early March     | Advisor meeting                             |
-| 23 Mar 2027     | Session 3 — oral presentation               |
-| Fri 16 Apr 2027 | Final written report due                    |
-| Wed 21 Apr 2027 | Oral examination                            |
+## Key dates
 
-Full details: `admin/project_requirements.md`.
+| Date | What |
+|---|---|
+| Fri 11 Dec 2026 | Project outline due (2–3 pages) |
+| Fri 5 Feb 2027 | Working paper due |
+| Thu 11 Feb 2027 | Session 2 |
+| 23 Mar 2027 | Session 3 |
+| Fri 16 Apr 2027 | Final report due |
+| Wed 21 Apr 2027 | Oral exam |
+
+---
+
+<details>
+<summary>Technical notes (you can skip this)</summary>
+
+- **Replication package source:** Zenodo, <https://doi.org/10.5281/zenodo.13141937> (v1). It was
+  downloaded automatically by `.github/workflows/fetch_replication_package.yml`, checked against
+  the original file's checksum, and unzipped unchanged. Details are in `replication_package/README.md`.
+- **The authors used Stata and R.** We work only in R.
+- **R packages:** `setup.R` uses `renv`, which records the exact package versions in `renv.lock`, so
+  everyone gets the same results. If you install a new package, run `renv::snapshot()` and commit
+  `renv.lock`.
+- **File paths:** in R code, use `here::here("folder", "file")` rather than full paths like `C:/Users/...`,
+  so the code works on everyone's computer.
+- `data/raw/` is for any new external data we collect; `data/derived/` is for data our code creates.
+
+</details>

@@ -22,12 +22,13 @@ core_packages <- c(
 if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
 
 if (file.exists("renv.lock")) {
-  message("renv.lock found: restoring the team's package versions...")
+  message("Installing the packages the team uses. This can take a few minutes...")
   renv::restore(prompt = FALSE)
+  message("Done! You are ready to work.")
 } else {
-  message("No renv.lock yet: initialising renv and installing core packages...")
+  message("First-time setup: installing packages. This can take a few minutes...")
   renv::init(bare = TRUE, restart = FALSE)
   install.packages(core_packages)
   renv::snapshot(packages = c("renv", core_packages), prompt = FALSE)
-  message("Done. Please commit renv.lock, .Rprofile and renv/activate.R.")
+  message("Done! Now open GitHub Desktop, then Commit and Push the new files (renv.lock and the renv folder).")
 }
