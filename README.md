@@ -12,18 +12,29 @@ Our research question and methods are **not decided yet**.
 
 ## What's in each folder
 
-| Folder | What goes there |
-|---|---|
-| `admin/` | Course documents, deadlines, meeting notes |
-| `replication_package/` | The authors' original data and code. **Never change anything here.** |
-| `brainstorming/` | Early ideas and questions |
-| `literature/` | Papers we read (PDFs) and our reading notes |
-| `methods/` | Notes on econometric methods we look into |
-| `code/` | Our R scripts (`replication/` to reproduce the paper, `analysis/` for our own work) |
-| `data/` | Data files created by our R scripts |
-| `output/` | Tables and figures created by our R scripts |
-| `writing/` | Project outline, working paper, final report |
-| `presentations/` | Slides for the sessions and the oral exam |
+```
+PPD-Econometrics-Project/
+│
+├── README.md                  ← this guide
+├── PPD-Econometrics-Project.Rproj   ← double-click to open the project in RStudio
+├── setup.R                    ← run once to install the R packages
+│
+├── admin/                     course documents, deadlines, meeting notes
+├── replication_package/       the authors' original data and code (DO NOT EDIT)
+│
+├── brainstorming/             early ideas and questions
+├── literature/                papers we read (PDFs) and reading notes
+├── methods/                   notes on econometric methods we look into
+│
+├── code/
+│   ├── replication/           our R code to reproduce the paper
+│   └── analysis/              our R code for our own analysis
+├── data/                      data files created by our R code
+├── output/                    tables and figures created by our R code
+│
+├── writing/                   project outline, working paper, final report
+└── presentations/             slides for the sessions and the oral exam
+```
 
 **Start here:** read `admin/project_requirements.md`. It explains what the course expects and when.
 
