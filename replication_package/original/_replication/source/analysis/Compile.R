@@ -1,0 +1,11 @@
+rm(list = ls())
+#setwd("INSERT-PATH")
+
+source("source/analysis/Robustness/Matching.R")
+Main()
+source("source/analysis/Robustness/StandardErrors.R")
+Main()
+source("source/analysis/TerritoriesMaps/OutputMaps.R")
+Main()
+source("source/analysis/Robustness/Randomization.R")
+Main()

@@ -1,0 +1,98 @@
+dataset;variable;description
+cities_attacks.dta;city_id;City ID
+;year;Year
+;att;Number of attacks to city in year
+cities_borders.shp;city_id;City ID
+;geometry;Coordinates of city polygon boundaries
+cities_centralization.dta;city_id;City ID
+;year;Year
+;year_centr;Year of first belonging to fiscally centralized territory
+;centr;Indicator if city belongs to fiscally centralized territory
+;years_since_centr;Years since city has belonged to fiscally centralized territory
+;years_until_centr;Years until city belongs to fiscally centralized territory
+;ever_centr;Indicator if city ever belongs to fiscally centralized territory
+cities_construction.dta;city_id;City ID
+;year;Year
+;constr;Number of construction events in city in year
+;constr_mil;Number of military construction events in city in year
+;sconstr_mil;Stock of military buildings in city in year
+cities_distances.dta;city_id;City ID
+;distance_border;Distance to border of analysis region
+;distance_river;Distance to closest navigable river
+;distance_coast;Distance to coast
+cities_dynasties.dta;city_id;City ID
+;year;Year
+;terr_id;Territory ID
+;foreign_rule;Foreign ruler ID
+cities_imperial_circles.dta;city_id;City ID
+;imperial_circle;Name of Imperial Circle to which city belongs
+cities_locations.dta;city_id;City ID
+;latitude;Latitude of city
+;longitude;Longitude of city
+cities_markets.dta;city_id;City ID
+;year;Year
+;market;Number of markets held in city in year
+cities_nbr_centr.dta;city_id;City ID
+;year;Year
+;nbr_centr_fgn;Number of fiscally centralized neighboring foreign territories of city in year
+cities_nbr_constr.dta;city_id;City ID
+;year;Year
+;nbr_constr_mil_fgn;Number of military construction events in neighboring foreign territories of city in year
+cities_nbr_territories.dta;city_id;City ID
+;year;Year
+;nbr_length_own;Length of border of city with cities of same territory in year
+;nbr_length_fgn;Length of border of city with cities of foreign territory in year
+;nbr_cities_fgn;Number of bordering cities in year
+cities_polities;city_id;City ID
+;year;Year
+;terr_id;Territory ID
+;type_change;Type of territory change experienced in year
+;foreign_rule;Foreign ruler ID
+;hanse;Indicator if city belongs to Hanse in year
+;sovereign_number;Number of other sovereigns laying claim to city in year
+;sterr_id;Territory ID of secondary ruler in year
+;stype_reign;Reign type of secondary ruler in year
+;srule;Indicator if city has secondary ruler in year
+cities_ruggedness.dta;city_id;City ID
+;rugged_mean;Average ruggedness of grid cells within city boundaries
+cities_suitability.dta;city_id;City ID
+;agr_suit;Average agricultural suitability of grid cells within city boundaries
+cities_towncharter.dta;city_id;City ID
+;year;Year
+;city_features;Indicator if city has features of a city
+;city_official;Indicator if city has official city right
+imperial_tax.dta;year;Year
+;months;Number of Roman Months levied by Emperor in year
+marriage_gains_daugthers.dta;id;Ruler ID
+;rulers_lo3_gain;Number of rulers in three-hop network gained by daughter marriage
+;cities_lo3_gain;Number of cities in three-hop network gained by daughter marriage
+;close_1_gain;Inverse network distance to closest ruler gained by daughter marriage
+;close_1c_gain;Inverse network distance to closest ruler gained by daughter marriage, weighted by number of cities that the ruler commands over
+;close_2_gain;Inverse network distance to second closest ruler gained by daughter marriage
+;close_2c_gain;Inverse network distance to second closest ruler gained by daughter marriage, weighted by number of cities that the ruler commands over
+;close_3_gain;Inverse network distance to third closest ruler gained by daughter marriage
+;close_3c_gain;Inverse network distance to third closest ruler gained by daughter marriage, weighted by number of cities that the ruler commands over
+marriages_ruler_id_dynasty.dta;id;Ruler ID
+;terr_id;Territory ID of ruler
+;start_reign;Year of beginning of ruler reign
+;end_reign;Year of end of ruler reign
+marriages_successors_daughters.dta;terr_id;Territory ID
+;female_child_successor;Indicator whether successor of ruler who instituted a Chamber had a daughter
+revenues.dta;terr_id;Territory ID
+;year;Year
+;revenues;Revenues of territory in year
+territories_centralization.dta;terr_id;Territory ID
+;year_centr;Year of fiscal centralization of territory
+;estates_start_1;Year of documented beginning of estates in territory
+;estates_end_1;Year of documented ending of estates in territory
+;estates_start_2;Year of documented second beginning of estates in territory
+;estates_end_2;Year of documented second ending of estates in territory
+territories_contributions.dta;terr_id;Territory ID
+;contr;Contribution of territory to Imperial Tax as of 1521 register
+;frac_contr;Fraction of contribution of territory to Imperial tax as of 1521 register
+;contr_1648;Contribution of territory to Imperial Tax as of 1648 register
+;frac_contr_1648;Fraction of contribution of territory to Imperial tax as of 1648 register
+territories_councils.dta;terr_id;Territory ID
+;year_council;Year of institution of privy council in territory
+towncharter.dta;city_id;City ID
+;comment;Comment quoting source on towncharter history
