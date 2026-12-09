@@ -56,7 +56,7 @@ In 2024, De Chaisemartin generalize to other methodologies, in particular with t
 
 **Example on how negative weights may occur**
 
-A standard Two-Way Fixed Effects (TWFE) regression can be understood as a weighted average of many simple $2 \times 2$ Difference-in-Differences (DiD) comparisons. Negative weights arise because, in some of those comparisons, the regression uses an \emph{already-treated} group as the ``control'' group. When it subtracts the control group's outcome evolution, it inadvertently subtracts the change in that group's own treatment effect.
+A standard Two-Way Fixed Effects (TWFE) regression can be understood as a weighted average of many simple $2 \times 2$ Difference-in-Differences (DiD) comparisons. Negative weights arise because, in some of those comparisons, the regression uses an \emph{already-treated} group as the control group. When it subtracts the control group's outcome evolution, it inadvertently subtracts the change in that group's own treatment effect.
 Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \in \{0, 1, 2\}$) with staggered adoption (de Chaisemartin \& D'Haultf\oe uille, 2020):
 \begin{itemize}
     \item \textbf{Group $1$ (Early Adopter):} Untreated in period $0$, then treated in periods $1$ and $2$ ($D_{1,0}=0, D_{1,1}=1, D_{1,2}=1$).
@@ -68,11 +68,11 @@ $$
 \beta_{fe} = \frac{DID_1 + DID_2}{2}.
 $$
 \begin{enumerate}
-    \item \textbf{$DID_1$ (Period $0 \to 1$, ``clean'' comparison):} Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$:
+    \item \textbf{$DID_1$ (Period $0 \to 1$, clean comparison):} Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$:
     $$
     DID_1 = \Delta_{1,1}.
     $$
-    \item \textbf{$DID_2$ (Period $1 \to 2$, ``forbidden'' comparison):} Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$:
+    \item \textbf{$DID_2$ (Period $1 \to 2$, forbidden comparison):} Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$:
     $$
     DID_2 = \Delta_{0,2} - (\Delta_{1,2} - \Delta_{1,1}).
     $$
