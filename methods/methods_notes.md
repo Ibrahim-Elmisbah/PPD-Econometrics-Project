@@ -29,7 +29,28 @@ Static treatment effect (vs. dynamic / intertemporal): Only today's treatment $D
 Goal: estimate the impact of fiscal consolidation (getting a chamber) on state consolidation (compactness, superficy, survival). 
 
 Model (2): $Vanish_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$
-Linear probability model with year and territory fixed-effects. 
+Linear probability model with year and territory fixed-effects. Separating vanishing because of conflict, purchased, and lineage extinction. This is actually a TWFE DiD setting: we compare the outcome after and before treatment, before being Vanish = 0
+
+Model (3): $Vanish_{j,t} = \sum_{\tau=1}^{10} \beta_\tau \text{Treated}_{j,t} \times \text{RelativeDecade}_\tau(j,t) + \alpha_j + \alpha_t + \varepsilon_{j,t}$ 
+?? I am a little confused, other version of TWFE DiD
+
+Model (4): $Size_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$
+
+Model (5): $Compactness_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$, $Compactness_{i,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + \alpha_i + α_j + α_t +ε_{i,j,t}$
+With two different measures of compactness, at the city level and at the territory level
+
+Robustness to confounding factors? 
+- time + city fixed effect vs. ommited var
+- the event-study analyses show that the introduction of a Chamber represents a distinct break from the periods preceding it. This absence of im
+mediate pretrends speaks against territories embarking on paths of successful expansion and consolidation before reforming their fiscal institutions.
+- check for other confounding reforms happening at the same time
+- intensive margin analysis (reduce the sample to eventually treated) against spillover / SUTVA
+
+### Concerns
+
+Heterogenous treatment effect --> negative weight
+
+The analysis on the intensive margin makes the TWFE staggered-adoption problem sharper: When you drop all never-treated units so that every territory in the sample is eventually treated, there are no permanent "clean" controls left in later decades—which is the exact setting where TWFE negative weights become most severe as the share of treated units approaches 1.
 
 ---
 
