@@ -48,7 +48,13 @@ mediate pretrends speaks against territories embarking on paths of successful ex
 
 ### Concerns
 
-\paragraph{Example on how negative weights may occur}
+The DiD methodology may use units treated in earlier periods as controls, leading to negative weights. These may bias or even flip the sign of the estimate when the treatment effect is heterogenous. 
+
+In 2020, De Chaisemartin diagnoses this problem and propose to compute he exact weights attached to $\beta_{fe}$, check how many are negative, and compute $\sigma_{fe}$—the minimum standard deviation of treatment effects across cells required for $\beta_{fe}$ to have the opposite sign of the true average effect. They suggest an alternative estimator, under binary and absorbing treatment. However, when the treatment effect is dynamic/lagged, the estimator $DID_M$ is unbiased but only estimate the instantaneous effect and misses what happen after.
+
+In 2024, De Chaisemartin generalize to other methodologies, in particular with the event study estimator $DID_\ell$.
+
+**Example on how negative weights may occur**
 
 A standard Two-Way Fixed Effects (TWFE) regression can be understood as a weighted average of many simple $2 \times 2$ Difference-in-Differences (DiD) comparisons. Negative weights arise because, in some of those comparisons, the regression uses an \emph{already-treated} group as the ``control'' group. When it subtracts the control group's outcome evolution, it inadvertently subtracts the change in that group's own treatment effect.
 Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \in \{0, 1, 2\}$) with staggered adoption (de Chaisemartin \& D'Haultf\oe uille, 2020):
@@ -58,43 +64,38 @@ Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \i
 \end{itemize}
 
 Under parallel trends, the TWFE estimator $\beta_{fe}$ is the average of two $2 \times 2$ DiD comparisons:
-\\[
+$$
 \beta_{fe} = \frac{DID_1 + DID_2}{2}.
-\\]
+$$
 \begin{enumerate}
     \item \textbf{$DID_1$ (Period $0 \to 1$, ``clean'' comparison):} Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$:
-    \\[
+    $$
     DID_1 = \Delta_{1,1}.
-    \\]
+    $$
     \item \textbf{$DID_2$ (Period $1 \to 2$, ``forbidden'' comparison):} Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$:
-    \\[
+    $$
     DID_2 = \Delta_{0,2} - (\Delta_{1,2} - \Delta_{1,1}).
-    \\]
+    $$
 \end{enumerate}
 
 Averaging $DID_1$ and $DID_2$ yields:
-\\[
+$$
 \beta_{fe} = \frac{1}{2}\Delta_{0,2} + \Delta_{1,1} - \frac{1}{2}\Delta_{1,2}.
-\\]
+$$
 Here, Group $1$'s period-2 treatment effect $\Delta_{1,2}$ enters with a \textbf{negative weight} of $-\frac{1}{2}$ because Group $1$ served as a control while already treated. (Equivalently, in linear projection terms, TWFE predicts a treatment probability greater than $1$ for Group $1$ in period $2$, producing a negative regression residual.)
 
-\paragraph{Why Heterogeneity Causes Bias and Sign Reversal.}
+**Why heterogeneity causes bias and sign reversal?**
 If the treatment effect is constant across groups and time ($\Delta_{1,1} = \Delta_{1,2} = \Delta_{0,2} = \Delta$), the negative weight cancels out harmlessly because the weights sum to $1$:
-\\[
+$$
 \beta_{fe} = \frac{1}{2}\Delta + \Delta - \frac{1}{2}\Delta = \Delta.
-\\]
+$$
 However, if treatment effects grow over time---for instance, $\Delta_{1,1} = 1$ and $\Delta_{0,2} = 1$, while Group $1$'s effect grows to $\Delta_{1,2} = 4$ in its second period of treatment---then:
-\\[
+$$
 \beta_{fe} = \frac{1}{2}(1) + 1 - \frac{1}{2}(4) = -0.5.
-\\]
+$$
 Even though every group-period cell has a strictly positive treatment effect, $\beta_{fe}$ becomes negative.
 
 
-The DiD methodology may use units treated in earlier periods as controls, leading to negative weights. These may bias or even flip the sign of the estimate when the treatment effect is heterogenous. 
-
-In 2020, De Chaisemartin diagnoses this problem and propose to compute he exact weights attached to $\beta_{fe}$, check how many are negative, and compute $\sigma_{fe}$—the minimum standard deviation of treatment effects across cells required for $\beta_{fe}$ to have the opposite sign of the true average effect. They suggest an alternative estimator, under binary and absorbing treatment. However, when the treatment effect is dynamic/lagged, the estimator $DID_M$ is unbiased but only estimate the instantaneous effect and misses what happen after.
-
-In 2024, De Chaisemartin generalize to other methodologies, in particular with the event study estimator $DID_\ell$.
 
 **What is already checked in the paper** (Section 5.6 + Appendix D.6)
 - compare average of $DID^+_l$ over 20 decades
