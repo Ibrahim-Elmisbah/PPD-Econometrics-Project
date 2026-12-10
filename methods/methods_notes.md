@@ -67,11 +67,12 @@ TWFE is a weighted average of every possible comparison.
 
 3) Use the zero-sum property of residuals to turn outcomes into DiDs. Because $\varepsilon_{g,t}$ is the residual from regressing $D_{g,t}$ on group and period fixed effects, OLS orthogonality forces the weighted residuals to sum to zero within every group and every period:
   $\sum_{t=0}^{T} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall g \qquad \text{and} \qquad \sum_{g=0}^{G} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall t.$
-Because they sum to zero in every row and every column, we can subtract any group-level baseline $E(Y_{g,0})$ and any period-level shock $E(Y_{0,t}) - E(Y_{0,0})$ inside the numerator without changing its value: $\sum_{g,t} N_{g,t}\varepsilon_{g,t} E(Y_{g,t}) = \sum_{g,t} N_{g,t}\varepsilon_{g,t}\Big[\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big)\Big].$$
+Because they sum to zero in every row and every column, we can subtract any group-level baseline $E(Y_{g,0})$ and any period-level shock $E(Y_{0,t}) - E(Y_{0,0})$ inside the numerator without changing its value: $\sum_{g,t} N_{g,t}\varepsilon_{g,t} E(Y_{g,t}) = \sum_{g,t} N_{g,t}\varepsilon_{g,t}\Big[\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big)\Big].$
   
-5) Apply Common Trends to isolate the cell-level ATEs ($\Delta_{g,t}$). Under the common trends assumption, the untreated potential-outcome trends cancel out in every $2 \times 2$ comparison, leaving only the treatment effects12: $$\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big) = D_{g,t}\Delta_{g,t} - D_{g,0}\Delta_{g,0} - D_{0,t}\Delta_{0,t} + D_{0,0}\Delta_{0,0}.$$ Using the zero-sum property of $\varepsilon_{g,t}$ again, the baseline terms ($D_{g,0}\Delta_{g,0}$, $D_{0,t}\Delta_{0,t}$, and $D_{0,0}\Delta_{0,0}$) all vanish1. Because $D_{g,t} \in \{0,1\}$, both the numerator and the denominator collapse to sums over treated cells only ($D_{g,t}=1$): $$\beta_{fe} = \frac{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}\Delta_{g,t}}{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}} = \sum_{(g,t): D_{g,t}=1} W_{g,t}\,\Delta_{g,t}, \qquad W_{g,t} = \frac{N_{g,t}\varepsilon_{g,t}}{\sum_{(g',t'): D_{g',t'}=1} N_{g',t'}\varepsilon_{g',t'}}.
+5) Apply Common Trends to isolate the cell-level ATEs ($\Delta_{g,t}$). Under the common trends assumption, the untreated potential-outcome trends cancel out in every $2 \times 2$ comparison, leaving only the treatment effects: $\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big) = D_{g,t}\Delta_{g,t} - D_{g,0}\Delta_{g,0} - D_{0,t}\Delta_{0,t} + D_{0,0}\Delta_{0,0}.$
+Using the zero-sum property of $\varepsilon_{g,t}$ again, the baseline terms ($D_{g,0}\Delta_{g,0}$, $D_{0,t}\Delta_{0,t}$, and $D_{0,0}\Delta_{0,0}$) all vanish. Because $D_{g,t} \in \{0,1\}$, both the numerator and the denominator collapse to sums over treated cells only ($D_{g,t}=1$): $\beta_{fe} = \frac{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}\Delta_{g,t}}{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}} = \sum_{(g,t): D_{g,t}=1} W_{g,t}\,\Delta_{g,t}, \qquad W_{g,t} = \frac{N_{g,t}\varepsilon_{g,t}}{\sum_{(g',t'): D_{g',t'}=1} N_{g',t'}\varepsilon_{g',t'}}$.
   
-7) Why this breaks under heterogeneity. By construction, the weights sum to $1$ ($\sum_{(g,t):D_{g,t}=1} W_{g,t} = 1$)3. If $\Delta_{g,t} = \Delta$ is constant, it factors out and $\beta_{fe} = \Delta$. However, whenever the linear fixed-effects model over-predicts treatment for a treated cell ($\hat{D}_{g,t} > 1$), its residual $\varepsilon_{g,t} = 1 - \hat{D}_{g,t}$ is negative, making $W_{g,t} < 0$4. If $\Delta_{g,t}$ varies across groups or grows over time, those negative weights can bias $\beta_{fe}$ or even flip its sign.
+8) Why this breaks under heterogeneity. By construction, the weights sum to $1$ ($\sum_{(g,t):D_{g,t}=1} W_{g,t} = 1$)3. If $\Delta_{g,t} = \Delta$ is constant, it factors out and $\beta_{fe} = \Delta$. However, whenever the linear fixed-effects model over-predicts treatment for a treated cell ($\hat{D}_{g,t} > 1$), its residual $\varepsilon_{g,t} = 1 - \hat{D}_{g,t}$ is negative, making $W_{g,t} < 0$4. If $\Delta_{g,t}$ varies across groups or grows over time, those negative weights can bias $\beta_{fe}$ or even flip its sign.
 
 
 **Example on how negative weights may occur**
@@ -84,35 +85,33 @@ Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \i
 \end{itemize}
 
 Under parallel trends, the TWFE estimator $\beta_{fe}$ is the average of two $2 \times 2$ DiD comparisons:
-$$
-\beta_{fe} = \frac{DID_1 + DID_2}{2}.
-$$
+$\beta_{fe} = \frac{DID_1 + DID_2}{2}.$
 \begin{enumerate}
     \item \textbf{$DID_1$ (Period $0 \to 1$, clean comparison):} Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$:
-    $$
+    $
     DID_1 = \Delta_{1,1}.
-    $$
+    $
     \item \textbf{$DID_2$ (Period $1 \to 2$, forbidden comparison):} Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$:
-    $$
+    $
     DID_2 = \Delta_{0,2} - (\Delta_{1,2} - \Delta_{1,1}).
-    $$
+    $
 \end{enumerate}
 
 Averaging $DID_1$ and $DID_2$ yields:
-$$
+$
 \beta_{fe} = \frac{1}{2}\Delta_{0,2} + \Delta_{1,1} - \frac{1}{2}\Delta_{1,2}.
-$$
+$
 Here, Group $1$'s period-2 treatment effect $\Delta_{1,2}$ enters with a \textbf{negative weight} of $-\frac{1}{2}$ because Group $1$ served as a control while already treated. (Equivalently, in linear projection terms, TWFE predicts a treatment probability greater than $1$ for Group $1$ in period $2$, producing a negative regression residual.)
 
 **Why heterogeneity causes bias and sign reversal?**
 If the treatment effect is constant across groups and time ($\Delta_{1,1} = \Delta_{1,2} = \Delta_{0,2} = \Delta$), the negative weight cancels out harmlessly because the weights sum to $1$:
-$$
+$
 \beta_{fe} = \frac{1}{2}\Delta + \Delta - \frac{1}{2}\Delta = \Delta.
-$$
+$
 However, if treatment effects grow over time---for instance, $\Delta_{1,1} = 1$ and $\Delta_{0,2} = 1$, while Group $1$'s effect grows to $\Delta_{1,2} = 4$ in its second period of treatment---then:
-$$
+$
 \beta_{fe} = \frac{1}{2}(1) + 1 - \frac{1}{2}(4) = -0.5.
-$$
+$
 Even though every group-period cell has a strictly positive treatment effect, $\beta_{fe}$ becomes negative.
 
 **Why this is worse on the intensive margin?**
