@@ -31,13 +31,13 @@ Goal: estimate the impact of fiscal consolidation (getting a chamber) on state c
 Model (2): $Vanish_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$
 Linear probability model with year and territory fixed-effects. Separating vanishing because of conflict, purchased, and lineage extinction. This is actually a TWFE DiD setting: we compare the outcome after and before treatment, before being Vanish = 0
 
-Model (3): $Vanish_{j,t} = \sum_{\tau=1}^{10} \beta_\tau \text{Treated}_{j,t} \times \text{RelativeDecade}_\tau(j,t) + \alpha_j + \alpha_t + \varepsilon_{j,t}$ 
-?? I am a little confused, other version of TWFE DiD
+Model (3): $Vanish_{j,t} = \sum_{\tau=1}^{10} \beta_{\tau} Treated_{j,t} \times RelativeDecade_{\tau(j,t)} + \alpha_j + \alpha_t + \varepsilon_{j,t}$ 
+other version of TWFE DiD for event-study
 
-Model (4): $Size_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$
+Model (4): $Size_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$ + event study
 
 Model (5): $Compactness_{j,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + α_j + α_t +ε_{j,t}$, $Compactness_{i,t} = β_1 Treated_{j,t} + β_2 Treated_{j,t} × DecadesTreated_{j,t} + \alpha_i + α_j + α_t +ε_{i,j,t}$
-With two different measures of compactness, at the city level and at the territory level
+With two different measures of compactness, at the city level and at the territory level + event study
 
 Robustness to confounding factors? 
 - time + city fixed effect vs. ommited var
@@ -65,7 +65,9 @@ TWFE is a weighted average of every possible comparison.
 
 2) $\beta_{fe}$ is obtained by regressing in a simple one-var OLS over $\varepsilon$, so $$\beta_{fe} = \frac{\text{Cov}(Y, \varepsilon)}{\text{Var}(\varepsilon)} = \frac{\sum_{g,t} N_{g,t} \varepsilon_{g,t} E(Y_{g,t})}{\sum_{g,t} N_{g,t} \varepsilon_{g,t} D_{g,t}} $$
 
-3) Use the zero-sum property of residuals to turn outcomes into DiDs. Because $\varepsilon_{g,t}$ is the residual from regressing $D_{g,t}$ on group and period fixed effects, OLS orthogonality forces the weighted residuals to sum to zero within every group and every period1: $$\sum_{t=0}^{T} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall g \qquad \text{and} \qquad \sum_{g=0}^{G} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall t.$$ Because they sum to zero in every row and every column, we can subtract any group-level baseline $E(Y_{g,0})$ and any period-level shock $E(Y_{0,t}) - E(Y_{0,0})$ inside the numerator without changing its value1: $$\sum_{g,t} N_{g,t}\varepsilon_{g,t} E(Y_{g,t}) = \sum_{g,t} N_{g,t}\varepsilon_{g,t}\Big[\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big)\Big].$$
+3) Use the zero-sum property of residuals to turn outcomes into DiDs. Because $\varepsilon_{g,t}$ is the residual from regressing $D_{g,t}$ on group and period fixed effects, OLS orthogonality forces the weighted residuals to sum to zero within every group and every period:
+  $\sum_{t=0}^{T} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall g \qquad \text{and} \qquad \sum_{g=0}^{G} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall t.$
+Because they sum to zero in every row and every column, we can subtract any group-level baseline $E(Y_{g,0})$ and any period-level shock $E(Y_{0,t}) - E(Y_{0,0})$ inside the numerator without changing its value: $\sum_{g,t} N_{g,t}\varepsilon_{g,t} E(Y_{g,t}) = \sum_{g,t} N_{g,t}\varepsilon_{g,t}\Big[\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big)\Big].$$
   
 5) Apply Common Trends to isolate the cell-level ATEs ($\Delta_{g,t}$). Under the common trends assumption, the untreated potential-outcome trends cancel out in every $2 \times 2$ comparison, leaving only the treatment effects12: $$\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big) = D_{g,t}\Delta_{g,t} - D_{g,0}\Delta_{g,0} - D_{0,t}\Delta_{0,t} + D_{0,0}\Delta_{0,0}.$$ Using the zero-sum property of $\varepsilon_{g,t}$ again, the baseline terms ($D_{g,0}\Delta_{g,0}$, $D_{0,t}\Delta_{0,t}$, and $D_{0,0}\Delta_{0,0}$) all vanish1. Because $D_{g,t} \in \{0,1\}$, both the numerator and the denominator collapse to sums over treated cells only ($D_{g,t}=1$): $$\beta_{fe} = \frac{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}\Delta_{g,t}}{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}} = \sum_{(g,t): D_{g,t}=1} W_{g,t}\,\Delta_{g,t}, \qquad W_{g,t} = \frac{N_{g,t}\varepsilon_{g,t}}{\sum_{(g',t'): D_{g',t'}=1} N_{g',t'}\varepsilon_{g',t'}}.
   
