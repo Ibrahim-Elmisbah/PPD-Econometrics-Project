@@ -54,6 +54,24 @@ In 2020, De Chaisemartin diagnoses this problem and propose to compute he exact 
 
 In 2024, De Chaisemartin generalize to other methodologies, in particular with the event study estimator $DID_\ell$.
 
+**What is two-way-fixed-effect**
+
+In panel econometrics, Difference-in-Differences (DiD) is the underlying identification strategy (comparing outcome trends across treated and control groups under parallel trends), whereas Two-Way Fixed Effects (TWFE) is a specific linear regression specification commonly used to implement it. In the canonical $2 \times 2$ setting (two groups, two time periods), DiD and TWFE produce the exact same number. However, when units receive treatment at different times (staggered adoption), TWFE breaks down and no longer estimates a clean DiD parameter. TWFE is used to estimate DiD over multiple units and periods of time, using a linear regression:
+$$Y_{igt} = \alpha_i + \gamma_g + \lambda_t + \beta D_{igt} + \varepsilon_{igt}$$
+where $\alpha_i$ are unit fixed effects, $\gamma_g$ are group fixed effects, $\lambda_t$ are time fixed effects, and $D_{it}$ is an indicator equal to $1$ if unit $i$ is treated in period $t$.
+TWFE is a weighted average of every possible comparison.
+
+1) strip the fixed effect out of $D_{igt}$ by regressing it on the group and period fixed effects. Now $D_{igt} = \hat{D_{igt}} + \varepsilon_{igt}$ with $\varepsilon_{igt}$ being the treatment surprise.
+
+2) $\beta_{fe}$ is obtained by regressing in a simple one-var OLS over $\varepsilon$, so $$\beta_{fe} = \frac{\text{Cov}(Y, \varepsilon)}{\text{Var}(\varepsilon)} = \frac{\sum_{g,t} N_{g,t} \varepsilon_{g,t} E(Y_{g,t})}{\sum_{g,t} N_{g,t} \varepsilon_{g,t} D_{g,t}} $$
+
+3) Use the zero-sum property of residuals to turn outcomes into DiDs. Because $\varepsilon_{g,t}$ is the residual from regressing $D_{g,t}$ on group and period fixed effects, OLS orthogonality forces the weighted residuals to sum to zero within every group and every period1: $$\sum_{t=0}^{T} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall g \qquad \text{and} \qquad \sum_{g=0}^{G} N_{g,t}\varepsilon_{g,t} = 0 \quad \forall t.$$ Because they sum to zero in every row and every column, we can subtract any group-level baseline $E(Y_{g,0})$ and any period-level shock $E(Y_{0,t}) - E(Y_{0,0})$ inside the numerator without changing its value1: $$\sum_{g,t} N_{g,t}\varepsilon_{g,t} E(Y_{g,t}) = \sum_{g,t} N_{g,t}\varepsilon_{g,t}\Big[\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big)\Big].$$
+  
+5) Apply Common Trends to isolate the cell-level ATEs ($\Delta_{g,t}$). Under the common trends assumption, the untreated potential-outcome trends cancel out in every $2 \times 2$ comparison, leaving only the treatment effects12: $$\big(E(Y_{g,t}) - E(Y_{g,0})\big) - \big(E(Y_{0,t}) - E(Y_{0,0})\big) = D_{g,t}\Delta_{g,t} - D_{g,0}\Delta_{g,0} - D_{0,t}\Delta_{0,t} + D_{0,0}\Delta_{0,0}.$$ Using the zero-sum property of $\varepsilon_{g,t}$ again, the baseline terms ($D_{g,0}\Delta_{g,0}$, $D_{0,t}\Delta_{0,t}$, and $D_{0,0}\Delta_{0,0}$) all vanish1. Because $D_{g,t} \in \{0,1\}$, both the numerator and the denominator collapse to sums over treated cells only ($D_{g,t}=1$): $$\beta_{fe} = \frac{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}\Delta_{g,t}}{\sum_{(g,t): D_{g,t}=1} N_{g,t}\varepsilon_{g,t}} = \sum_{(g,t): D_{g,t}=1} W_{g,t}\,\Delta_{g,t}, \qquad W_{g,t} = \frac{N_{g,t}\varepsilon_{g,t}}{\sum_{(g',t'): D_{g',t'}=1} N_{g',t'}\varepsilon_{g',t'}}.
+  
+7) Why this breaks under heterogeneity. By construction, the weights sum to $1$ ($\sum_{(g,t):D_{g,t}=1} W_{g,t} = 1$)3. If $\Delta_{g,t} = \Delta$ is constant, it factors out and $\beta_{fe} = \Delta$. However, whenever the linear fixed-effects model over-predicts treatment for a treated cell ($\hat{D}_{g,t} > 1$), its residual $\varepsilon_{g,t} = 1 - \hat{D}_{g,t}$ is negative, making $W_{g,t} < 0$4. If $\Delta_{g,t}$ varies across groups or grows over time, those negative weights can bias $\beta_{fe}$ or even flip its sign.
+
+
 **Example on how negative weights may occur**
 
 A standard Two-Way Fixed Effects (TWFE) regression can be understood as a weighted average of many simple $2 \times 2$ Difference-in-Differences (DiD) comparisons. Negative weights arise because, in some of those comparisons, the regression uses an \emph{already-treated} group as the control group. When it subtracts the control group's outcome evolution, it inadvertently subtracts the change in that group's own treatment effect.
