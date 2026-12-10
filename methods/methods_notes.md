@@ -78,29 +78,17 @@ Using the zero-sum property of $\varepsilon_{g,t}$ again, the baseline terms ($D
 **Example on how negative weights may occur**
 
 A standard Two-Way Fixed Effects (TWFE) regression can be understood as a weighted average of many simple $2 \times 2$ Difference-in-Differences (DiD) comparisons. Negative weights arise because, in some of those comparisons, the regression uses an \emph{already-treated} group as the control group. When it subtracts the control group's outcome evolution, it inadvertently subtracts the change in that group's own treatment effect.
-Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \in \{0, 1, 2\}$) with staggered adoption (de Chaisemartin \& D'Haultf\oe uille, 2020):
-\begin{itemize}
-    \item \textbf{Group $1$ (Early Adopter):} Untreated in period $0$, then treated in periods $1$ and $2$ ($D_{1,0}=0, D_{1,1}=1, D_{1,2}=1$).
-    \item \textbf{Group $0$ (Late Adopter):} Untreated in periods $0$ and $1$, then treated in period $2$ ($D_{0,0}=0, D_{0,1}=0, D_{0,2}=1$).
-\end{itemize}
+Consider two groups (Group $0$ and Group $1$) observed over three periods ($t \in \{0, 1, 2\}$) with staggered adoption (de Chaisemartin \& D'Haultfeuille, 2020):
+- Group $1$ (Early Adopter): Untreated in period $0$, then treated in periods $1$ and $2$ ($D_{1,0}=0, D_{1,1}=1, D_{1,2}=1$).
+- Group $0$ (Late Adopter): Untreated in periods $0$ and $1$, then treated in period $2$ ($D_{0,0}=0, D_{0,1}=0, D_{0,2}=1$).
 
 Under parallel trends, the TWFE estimator $\beta_{fe}$ is the average of two $2 \times 2$ DiD comparisons:
 $\beta_{fe} = \frac{DID_1 + DID_2}{2}.$
-\begin{enumerate}
-    \item \textbf{$DID_1$ (Period $0 \to 1$, clean comparison):} Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$:
-    $
-    DID_1 = \Delta_{1,1}.
-    $
-    \item \textbf{$DID_2$ (Period $1 \to 2$, forbidden comparison):} Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$:
-    $
-    DID_2 = \Delta_{0,2} - (\Delta_{1,2} - \Delta_{1,1}).
-    $
-\end{enumerate}
+- $DID_1$ (Period $0 \to 1$, clean comparison): Group $1$ switches from $0$ to $1$, while Group $0$ remains untreated in both periods. This cleanly identifies Group $1$'s treatment effect in period $1$: $DID_1 = \Delta_{1,1}.$
+- $DID_2$ (Period $1 \to 2$, forbidden comparison): Group $0$ switches from $0$ to $1$, while Group $1$ is already treated in both periods. Because Group $1$'s treatment status does not change between $t=1$ and $t=2$, TWFE treats Group $1$ as the control group and subtracts its outcome trend. However, Group $1$'s trend includes the evolution of its own treatment effect, $(\Delta_{1,2} - \Delta_{1,1})$: $ DID_2 = \Delta_{0,2} - (\Delta_{1,2} - \Delta_{1,1}).$
 
 Averaging $DID_1$ and $DID_2$ yields:
-$
-\beta_{fe} = \frac{1}{2}\Delta_{0,2} + \Delta_{1,1} - \frac{1}{2}\Delta_{1,2}.
-$
+$\beta_{fe} = \frac{1}{2}\Delta_{0,2} + \Delta_{1,1} - \frac{1}{2}\Delta_{1,2}.$
 Here, Group $1$'s period-2 treatment effect $\Delta_{1,2}$ enters with a \textbf{negative weight} of $-\frac{1}{2}$ because Group $1$ served as a control while already treated. (Equivalently, in linear projection terms, TWFE predicts a treatment probability greater than $1$ for Group $1$ in period $2$, producing a negative regression residual.)
 
 **Why heterogeneity causes bias and sign reversal?**
