@@ -5,9 +5,9 @@
 - What do they use to test for that (how many negative weights? quite a lot, + alternative estimate but only on aggregated did, not by decade)
 - What tests we will implement (whole pipeline + alternative estimator, + same on the intensive margin, also for event study)
 
-  To estimate the effect of fiscal centralization (adopting a Chamber) on state consolidation, measured by territory vanishment, size, and territorial or city-level compactness, Cantoni et al. (2024) rely on staggered Two-Way Fixed Effects (TWFE) regressions $(*)$ and another version with event-study specification $(**)$. For the size of territories, they are as follows:
-  $$Size_{j,t} = \beta_1 Treated_{j,t} + \beta_2 Treated_{j,t} \times DecadesTreated_{j,t} + \alpha_j + \alpha_t + \varepsilon_{j,t} (*)$$
-  $$Size_{j,t} = \sum_{\tau = 1}^{10} 
+  To estimate the effect of fiscal centralization (adopting a Chamber) on state consolidation, measured by territory vanishment, size, and territorial or city-level compactness, Cantoni et al. (2024) rely on staggered Two-Way Fixed Effects (TWFE) regressions $(\*)$ and another version with event-study specification $(\*\*)$. For the size of territories, they are as follows:
+- $Size_{j,t} = \beta_1 Treated_{j,t} + \beta_2 Treated_{j,t} \times DecadesTreated_{j,t} + \alpha_j + \alpha_t + \varepsilon_{j,t} (\*)$
+- $Size_{j,t} = \sum_{\tau = 1}^{10} \beta_{\tau} Treated_{j,t} \times RelativeDecade_{\tau(j,t)} + \alpha_j  + \alpha_t + \varepsilon_{j,t} (\*\*)$
 
   While intuitive, de Chaisemartin and D'Haultfœuille (2020, 2024) show that TWFE regressions identify weighted sums of cell-level average treatment effects that can assign strictly negative weights to some treated observations—typically early adopters in later periods, when already-treated units serve as implicit controls. Whenever treatment effects are heterogeneous across territories or build up gradually over decades, these negative weights can bias TWFE estimates and even reverse their sign. To address this, de Chaisemartin and D'Haultfœuille (2020, 2024) propose a diagnostic pipeline to assess the severity of negative weighting, followed by heterogeneity-robust estimators ($`DID_M`$ and the dynamic event-study estimator $`DID_\ell`$) that restrict comparisons to clean, not-yet-treated controls.
 
