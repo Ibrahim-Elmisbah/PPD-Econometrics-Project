@@ -113,6 +113,14 @@ $$
 $$
 Even though every group-period cell has a strictly positive treatment effect, $\beta_{fe}$ becomes negative.
 
+**Why this is worse on the intensive margin?**
+
+From Proposition 1 of de Chaisemartin & D’Haultfœuille (2020), the weight $w_{g,t}$ on a treated cell $(g,t)$ is proportional to its treatment residual: 
+$\varepsilon_{g,t} = 1 - D_{g,\cdot} - D_{\cdot,t} + D_{\cdot,\cdot}$ and decreases as the fraction of treated groups in period $t$ ($D_{\cdot,t}$) or the fraction of periods group $g$ is treated ($D_{g,\cdot}$) grows.
+
+In the full sample (636 territories): Because 597 territories never adopt a Chamber, the fraction of treated territories in any period ($D_{\cdot,t}$) stays very small (at most around $6\%$). As a result, $\hat{D}_{g,t} = D_{g,\cdot} + D_{\cdot,t} - D_{\cdot,\cdot}$ rarely exceeds $1$, which is why only 49 out of 543 treated territory-decade cells have negative weights (summing to just -0.0038) in Table D.XXIV5.
+
+In the intensive-margin sample (39 territories): Once you drop the 597 never-treated territories, $D_{\cdot,t}$ climbs all the way toward $1$ (100%) by the 18th century as more of the 39 territories adopt Chambers. For early adopters (such as Württemberg in 1521 or Albertine Saxony in 15243, which also have a large $D_{g,\cdot}$), $D_{g,\cdot} + D_{\cdot,t} - D_{\cdot,\cdot}$ easily exceeds $1$, turning $\varepsilon_{g,t}$—and thus their TWFE weights—strictly negativ
 
 
 **What is already checked in the paper** (Section 5.6 + Appendix D.6)
