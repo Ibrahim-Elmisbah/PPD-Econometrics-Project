@@ -23,7 +23,7 @@ Our paper is motivated by three broad questions. First, when historical data is 
 
 One aim of the paper is to examine the spatial and territorial consequences of fiscal centralization. In the absence of detailed digital maps for the period, the authors construct Voronoi (Thiessen) polygons around city centre points to approximate territorial boundaries. 
 
-While practically convenient, pure Voronoi polygons have clear limitations. By construction they produce only convex cells, so they cannot capture concave shapes, protrusions, or elongated boundaries typical of real political units. They also treat all centres as equal, ignoring differences in political or economic influence that could allow more powerful cities to control larger areas relative to their neighbours. Empirical studies that compare Voronoi partitions (including weighted and least-cost variants) with known boundaries consistently find only modest correspondence ().
+While practically convenient, pure Voronoi polygons have clear limitations. By construction they produce only convex cells, so they cannot capture concave shapes, protrusions, or elongated boundaries typical of real political units. They also treat all centres as equal, ignoring differences in political or economic influence that could allow more powerful cities to control larger areas relative to their neighbours. Empirical studies that compare Voronoi partitions (including weighted and least-cost variants) with known boundaries consistently find only modest correspondence (e.g. Herzog, 2022; Wilebore & Coomes, 2017).
 
 These properties matter for the paper’s results. The claim that fiscally centralised territories expanded and became more compact relies on polygon-derived measures of compactness. The compactness indicators the authors devised are directly dependent on the geometry of the Voronoi cells. In addition, other variables in the paper also depend on the shape and coverage of these polygons, for example, distance to sea, agricultural suitability, and terrain ruggedness. 
 
@@ -58,3 +58,9 @@ Second, Cantoni et al. (2024) only compare their static TWFE coefficients from $
 Moreover, $(\*)$ and $(\*\*)$ are also run on subsets of the sample. In particular, facing concerns that never-treated territories (597/636) may differ from the rest of the sample on non-observable characteristics, they focus on the *intensive margin* i.e. restrcit to territories who eventually adopted a chamber. In this settings, the share of treated territories reaches $1$ by the 18th century, raising the probability for negative weights to occur. If we have time, we will adopt a similar methodology to check the robustness of these estimators.
 
 Finally, we consider comparing De Chaisemartin's estimators (2024) against the ones proposed by Sun and Abraham (2021) and Callaway and Sant'Anna (2021).
+
+
+# **References**
+Cantoni, D., Mohr, C., & Weigand, M. (2024). The Rise of Fiscal Capacity: Administration and State Consolidation in the Holy Roman Empire. Econometrica, 92(5), 1439–1472. https://doi.org/10.3982/ECTA20612
+Herzog, I. (2022). “Computational approaches towards the understanding of past boundaries: A case study based on archaeological and historical data in a hilly region in Germany.” it – Information Technology 64(6): 261–283.  DOI: 10.1515/itit-2022-0010
+Wilebore, B., & Coomes, D. (2017). “Combining spatial data with survey data improves predictions of boundaries between settlements.” Applied Geography 77: 1–7. DOI: 10.1016/j.apgeog.2016.09.007
