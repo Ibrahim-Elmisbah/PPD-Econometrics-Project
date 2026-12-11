@@ -1,4 +1,14 @@
 # **Introduction**
+
+In our paper we investigate the methodology of Catoni, Mohr and Weigand (2024) which studies the impact of fiscal centralization on statebuilding in the Holy Roman Empire. Motivated by the literature on fiscal capacity, warfare, and European state formation (e.g., Tilly, 1975, 1990; Besley and Persson, 2009, 2011; Dincecco, 2009, 2015; Gennaioli and Voth, 2015), the authors address the survivorship bias in historical state-building studies by observing all territories rather than only ex post winners such as Prussia or England. To do so, they assemble a novel yearly panel covering 636 territories and 2,382 cities from 1400 to 1789, linking the Deutsches Städtebuch and Köbler (2007) with noble marriage networks, historical records on permanent fiscal administrations ("Chambers"), and Imperial tax registers. Using this dataset, they examine what drives fiscal centralization and shows that quasi-random Imperial war tax levies incentivize Chamber adoption. Then, they focus on how centralization affects state consolidation (territorial survival, size, and compactness), and through which mechanisms these gains materialize, namely higher revenues, fewer city pawns, greater military construction, and more advantageous dynastic marriages. 
+
+Our paper aims to test the robustness of the results presented by Cantoni et al. (2024) and focuses on three parts of the methodology.  First, the estimation of historical territorial boundaries by Voronoi polygons raises questions on the use of imputation when historical data is fragmented. Second, we will study how to ensure the robustness of TWFE estimators while the treatment effect is heterogenous. Lastly, [Ibrahim\]
+
+Below we detail our approaches to testing the robustness of the results presented by Cantoni et al. (2024) in regard of these three questions. 
+
+
+---
+
 In our paper we investigate the methodology of Catoni, Mohr and Weigand (2024) which studies the impact of fiscal centralization on statebuilding in the Holy Roman Empire. Our paper focus on three parts of the paper’s methodology: 
 
 - The estimation of historical territorial boundaries by Voronoi polygons  
