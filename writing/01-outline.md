@@ -7,18 +7,6 @@ Our paper aims to test the robustness of the results presented by Cantoni et al.
 Below we detail our approaches to testing the robustness of the results presented by Cantoni et al. (2024) in regard of these three questions. 
 
 
----
-
-In our paper we investigate the methodology of Catoni, Mohr and Weigand (2024) which studies the impact of fiscal centralization on statebuilding in the Holy Roman Empire. Our paper focus on three parts of the paper’s methodology: 
-
-- The estimation of historical territorial boundaries by Voronoi polygons  
-- \[Ibrahim’s test\]  
-- \[Callista’s test\]
-
-Below we detail our approaches to testing and validating these three topics. 
-
-Our paper is motivated by three broad questions. First, when historical data is fragmented to what extent is imputation acceptable? And how credible are these imputations?  Second \[Callista\]. And lastly \[Ibrahim\]. 
-
 ## 1. **Estimating city boundaries by Voronoi polygons**
 
 One aim of the paper is to examine the spatial and territorial consequences of fiscal centralization. In the absence of detailed digital maps for the period, the authors construct Voronoi (Thiessen) polygons around city centre points to approximate territorial boundaries. 
@@ -61,6 +49,6 @@ Finally, we consider comparing De Chaisemartin's estimators (2024) against the o
 
 
 # **References**
-Cantoni, D., Mohr, C., & Weigand, M. (2024). The Rise of Fiscal Capacity: Administration and State Consolidation in the Holy Roman Empire. Econometrica, 92(5), 1439–1472. https://doi.org/10.3982/ECTA20612
-Herzog, I. (2022). “Computational approaches towards the understanding of past boundaries: A case study based on archaeological and historical data in a hilly region in Germany.” it – Information Technology 64(6): 261–283.  DOI: 10.1515/itit-2022-0010
-Wilebore, B., & Coomes, D. (2017). “Combining spatial data with survey data improves predictions of boundaries between settlements.” Applied Geography 77: 1–7. DOI: 10.1016/j.apgeog.2016.09.007
+- Cantoni, D., Mohr, C., & Weigand, M. (2024). The Rise of Fiscal Capacity: Administration and State Consolidation in the Holy Roman Empire. Econometrica, 92(5), 1439–1472. https://doi.org/10.3982/ECTA20612\
+- Herzog, I. (2022). “Computational approaches towards the understanding of past boundaries: A case study based on archaeological and historical data in a hilly region in Germany.” it – Information Technology 64(6): 261–283.  DOI: 10.1515/itit-2022-0010\
+- Wilebore, B., & Coomes, D. (2017). “Combining spatial data with survey data improves predictions of boundaries between settlements.” Applied Geography 77: 1–7. DOI: 10.1016/j.apgeog.2016.09.007\
