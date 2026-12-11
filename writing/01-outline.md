@@ -49,6 +49,20 @@ Finally, we consider comparing De Chaisemartin's estimators (2024) against the o
 
 
 # **References**
-- Cantoni, D., Mohr, C., & Weigand, M. (2024). The Rise of Fiscal Capacity: Administration and State Consolidation in the Holy Roman Empire. Econometrica, 92(5), 1439–1472. https://doi.org/10.3982/ECTA20612\
-- Herzog, I. (2022). “Computational approaches towards the understanding of past boundaries: A case study based on archaeological and historical data in a hilly region in Germany.” it – Information Technology 64(6): 261–283.  DOI: 10.1515/itit-2022-0010\
-- Wilebore, B., & Coomes, D. (2017). “Combining spatial data with survey data improves predictions of boundaries between settlements.” Applied Geography 77: 1–7. DOI: 10.1016/j.apgeog.2016.09.007\
+
+Besley, T., & Persson, T. (2009). The Origins of State Capacity: Property Rights, Taxation, and Politics. *American Economic Review*, 99(4), 1218–1244.\
+Besley, T., & Persson, T. (2011). *Pillars of Prosperity: The Political Economics of Development Clusters*. Princeton: Princeton University Press.\
+Callaway, B., & Sant’Anna, P. H. C. (2021). Difference-in-Differences with Multiple Time Periods. *Journal of Econometrics*, 225(2), 200–230.\
+Cantoni, D., Mohr, C., & Weigand, M. (2024). The Rise of Fiscal Capacity: Administration and State Consolidation in the Holy Roman Empire. *Econometrica*, 92(5), 1439–1472. https://doi.org/10.3982/ECTA20612\
+de Chaisemartin, C., & D’Haultfœuille, X. (2020). Two-Way Fixed Effects Estimators With Heterogeneous Treatment Effects. *American Economic Review*, 110(9), 2964–2996.\
+de Chaisemartin, C., & D’Haultfœuille, X. (2024). Difference-in-Differences Estimators of Intertemporal Treatment Effects. *Review of Economics and Statistics* (forthcoming).\
+Dincecco, M. (2009). Fiscal Centralization, Limited Government, and Public Revenues in Europe, 1650–1913. *Journal of Economic History*, 69(1), 48–101.\
+Dincecco, M. (2015). The Rise of Effective States in Europe. *Journal of Economic History*, 75(3), 901–918.\
+Gennaioli, N., & Voth, H.-J. (2015). State Capacity and Military Conflict. *Review of Economic Studies*, 82(4), 1409–1448.\
+Herzog, I. (2022). “Computational approaches towards the understanding of past boundaries: A case study based on archaeological and historical data in a hilly region in Germany.” *it – Information Technology* 64(6): 261–283. DOI: 10.1515/itit-2022-0010\
+Keyser, E., Johanek, P., Engel, E., & Stoob, H. (Eds.) (1939–2003). *Deutsches Städtebuch: Handbuch städtischer Geschichte*. Stuttgart: Kohlhammer.\
+Köbler, G. (2007). *Historisches Lexikon der deutschen Länder: Die deutschen Territorien vom Mittelalter zur Gegenwart*. München: C.H. Beck.\
+Sun, L., & Abraham, S. (2021). Estimating Dynamic Treatment Effects in Event Studies With Heterogeneous Treatment Effects. *Journal of Econometrics*, 225(2), 175–199.\
+Tilly, C. (1975). Reflections on the History of European State-Making. In C. Tilly (Ed.), *The Formation of National States in Western Europe* (pp. 3–83). Princeton: Princeton University Press.\
+Tilly, C. (1990). *Coercion, Capital, and European States, AD 990–1990*. Oxford: Blackwell.\
+Wilebore, B., & Coomes, D. (2017). “Combining spatial data with survey data improves predictions of boundaries between settlements.” *Applied Geography* 77: 1–7. DOI: 10.1016/j.apgeog.2016.09.007
